@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olive Oil Price Predictor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-success-subtle border-bottom">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1 text-success-emphasis">
+      Olive Oil Price Predictor
+    </span>
+    <span class="text-muted small">EU producer prices &middot; AI MVP</span>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <strong>Predict next week's producer price</strong>
+        </div>
+        <div class="card-body">
+          {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <form method="post" action="/predict" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Country</label>
+              <select name="country" class="form-select" required>
+                {% for c in countries %}
+                  <option value="{{ c }}" {% if form.country == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Product</label>
+              <select name="product" class="form-select" required>
+                {% for p in products %}
+                  <option value="{{ p }}" {% if form.product == p %}selected{% endif %}>{{ p }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Year</label>
+              <input type="number" name="year" class="form-control" required
+                     value="{{ form.year or 2026 }}" min="2010" max="2030">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Month</label>
+              <input type="number" name="month" class="form-control" required
+                     value="{{ form.month or 5 }}" min="1" max="12">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Week (1-53)</label>
+              <input type="number" name="week" class="form-control" required
+                     value="{{ form.week or 19 }}" min="1" max="53">
+            </div>
+
+            <div class="col-12"><hr class="mt-2 mb-1"><small class="text-muted">
+              Recent price history (EUR per 100 kg) for the same country and product:
+            </small></div>
+
+            <div class="col-md-4">
+              <label class="form-label">Last week price (lag 1)</label>
+              <input type="number" step="0.01" name="lag_1w" class="form-control" required
+                     value="{{ form.lag_1w or 440.0 }}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">4 weeks ago (lag 4)</label>
+              <input type="number" step="0.01" name="lag_4w" class="form-control" required
+                     value="{{ form.lag_4w or 450.0 }}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">12 weeks ago (lag 12)</label>
+              <input type="number" step="0.01" name="lag_12w" class="form-control" required
+                     value="{{ form.lag_12w or 470.0 }}">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Rolling mean of last 4 weeks</label>
+              <input type="number" step="0.01" name="rmean_4w" class="form-control" required
+                     value="{{ form.rmean_4w or 445.0 }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Rolling std of last 4 weeks</label>
+              <input type="number" step="0.01" name="rstd_4w" class="form-control" required
+                     value="{{ form.rstd_4w or 5.0 }}">
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-2">
+              <button type="submit" class="btn btn-success">Predict price</button>
+              <a href="/" class="btn btn-outline-secondary">Reset</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white"><strong>Result</strong></div>
+        <div class="card-body">
+          {% if prediction is not none %}
+            <div class="display-5 text-success">€{{ '%.2f'|format(prediction) }}</div>
+            <div class="text-muted">per 100 kg &mdash; predicted producer price</div>
+          {% else %}
+            <p class="text-muted mb-0">Fill in the form and press <em>Predict price</em>.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card shadow-sm mt-3">
+        <div class="card-header bg-white"><strong>Model card</strong></div>
+        <div class="card-body small">
+          <ul class="list-unstyled mb-2">
+            <li><strong>Algorithm:</strong> {{ best_model }}</li>
+            <li><strong>RMSE:</strong> {{ '%.2f'|format(metrics.RMSE) }} &euro;/100 kg</li>
+            <li><strong>MAE:</strong> {{ '%.2f'|format(metrics.MAE) }} &euro;/100 kg</li>
+            <li><strong>R&sup2;:</strong> {{ '%.4f'|format(metrics.R2) }}</li>
+            <li><strong>MAPE:</strong> {{ '%.2f'|format(metrics.MAPE_pct) }}%</li>
+          </ul>
+          <p class="text-muted mb-0">
+            Hold-out test on data from 2024-01-01 onwards.
+            Source: European Commission, DG AGRI weekly olive oil prices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="container py-4 text-center text-muted small">
+  Built for AIN5301EN — Introduction to AI &middot; 2025-2026
+</footer>
+</body>
+</html>
