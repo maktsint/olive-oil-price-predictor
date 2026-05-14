@@ -1,0 +1,10 @@
+Country,Product,Reference week,Last week (EUR/100kg),Actual price (EUR/100kg),Predicted price (EUR/100kg),Abs error (EUR/100kg),Pct error (%)
+Spain,Extra virgin olive oil,2026-04-27,431.23,445.0,431.82,13.18,2.96
+Italy,Extra virgin olive oil,2026-04-27,835.0,825.0,747.83,77.17,9.35
+Greece,Extra virgin olive oil,2026-04-20,422.5,430.0,434.68,4.68,1.09
+Portugal,Extra virgin olive oil,2026-04-27,425.0,420.0,437.15,17.15,4.08
+Spain,Virgin olive oil,2026-04-27,367.47,371.5,375.03,3.53,0.95
+Spain,Lampante olive oil,2026-04-27,341.04,341.5,344.85,3.35,0.98
+Italy,Refined olive oil,2026-04-27,375.0,370.0,378.4,8.4,2.27
+Greece,Lampante olive oil,2026-04-20,240.0,240.0,243.12,3.12,1.3
+Spain,Refined olive-pomace oil,2026-04-27,197.88,197.01,203.44,6.43,3.26
