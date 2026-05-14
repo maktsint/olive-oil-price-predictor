@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    container_name: olive-oil-predictor
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
