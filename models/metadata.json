@@ -1,0 +1,61 @@
+{
+  "best_model": "LinearRegression",
+  "split_date": "2024-01-01",
+  "rows_train": 51992,
+  "rows_test": 8451,
+  "features_categorical": [
+    "MemberState",
+    "Prod"
+  ],
+  "features_numeric": [
+    "Year",
+    "Month",
+    "Week",
+    "lag_1w",
+    "lag_4w",
+    "lag_12w",
+    "rmean_4w",
+    "rstd_4w"
+  ],
+  "target": "Price",
+  "target_unit": "EUR per 100 kg",
+  "metrics_test": {
+    "LinearRegression": {
+      "RMSE": 49.54882295545948,
+      "MAE": 26.179420937764608,
+      "R2": 0.9702689127459092,
+      "MAPE_pct": 4.684449263034077
+    },
+    "RandomForest": {
+      "RMSE": 52.413381071435694,
+      "MAE": 29.99335246072965,
+      "R2": 0.9667318646978935,
+      "MAPE_pct": 5.5042964795875315
+    },
+    "GradientBoosting": {
+      "RMSE": 59.0675362241378,
+      "MAE": 31.443955608902808,
+      "R2": 0.9577485303545771,
+      "MAPE_pct": 6.026331926170685
+    }
+  },
+  "countries": [
+    "Croatia",
+    "France",
+    "Greece",
+    "Italy",
+    "Malta",
+    "Portugal",
+    "Slovenia",
+    "Spain"
+  ],
+  "products": [
+    "Crude olive-pomace oil",
+    "Extra virgin olive oil",
+    "Lampante olive oil",
+    "Refined olive oil",
+    "Refined olive-pomace oil",
+    "Virgin olive oil"
+  ],
+  "data_source": "European Commission, DG AGRI - olive-oil-market-prices_en.xlsx"
+}
